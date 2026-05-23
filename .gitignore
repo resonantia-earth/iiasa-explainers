@@ -25,3 +25,4 @@ data/arealDB_*.7z
 # OS cruft
 .DS_Store
 Thumbs.db
+.positai
