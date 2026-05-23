@@ -1,0 +1,42 @@
+label,class,parent_label,description
+landuse,domain,,surface area described by the crops and livestock in that location.
+BIRDS,group,landuse,This group comprises birds that are used for their eggs or meat or to perform tasks they were trained for.
+UNGULATES,group,landuse,This group comprises ungulates that are used for their milk meat and skin or to perform tasks they were trained for.
+INSECTS,group,landuse,This group comprises insects that are used for the substances they produce or directly for human consumption.
+Poultry,class,BIRDS,This class covers all poultry birds.
+Bovines,class,UNGULATES,This class covers bovine animals.
+Caprines,class,UNGULATES,This class covers goats and sheep.
+Camelids,class,UNGULATES,This class covers camels and lamas.
+Equines,class,UNGULATES,This class covers horses asses and mules.
+Cervine,class,UNGULATES,This class covers deers elks roe deer moose and other Cervidea.
+Swine,class,UNGULATES,This class covers pigs and domesticated boar.
+Insects,class,INSECTS,This class covers insect species that produce substances used as human nourishment.
+chicken,animal,Poultry,
+guinea fowl,animal,Poultry,
+partridge,animal,Poultry,
+pigeon,animal,Poultry,
+quail,animal,Poultry,
+duck,animal,Poultry,
+goose,animal,Poultry,
+turkey,animal,Poultry,
+buffalo|bison,animal,Bovines,
+cattle,animal,Bovines,
+goat,animal,Caprines,
+sheep,animal,Caprines,
+alpaca,animal,Camelids,
+camel,animal,Camelids,
+guanaco,animal,Camelids,
+llama,animal,Camelids,
+vicugna,animal,Camelids,
+ass,animal,Equines,
+horse,animal,Equines,
+mule,animal,Equines,
+red deer,animal,Cervine,
+roe deer,animal,Cervine,
+white-tailed deer,animal,Cervine,
+fallow deer,animal,Cervine,
+moose,animal,Cervine,
+caribou|reindeer,animal,Cervine,
+wapiti|elk,animal,Cervine,
+pig,animal,Swine,
+beehive,animal,Insects,

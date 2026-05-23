@@ -1,0 +1,210 @@
+/*-- scss:defaults --*/
+
+// === COLORS — adjust to match resonantia.earth ===
+// Inspect the site for exact values; sensible defaults below
+$body-bg: #f5f1e8;           // warm cream/beige background
+$body-color: #2a2a2a;        // near-black text
+$link-color: #4a6b3a;        // muted forest green
+$selection-bg: #d4c5a0;      // soft sand for highlights
+$heading-color: #1a3a2a;     // deep green for headings
+$accent: #8b6f47;            // warm earth tone
+
+// === TYPOGRAPHY ===
+$font-family-sans-serif: "Inter", "Helvetica Neue", -apple-system, sans-serif;
+$font-family-monospace: "JetBrains Mono", "SF Mono", Menlo, monospace;
+$presentation-font-size-root: 40px;
+$presentation-h1-font-size: 1.8em;
+$presentation-h2-font-size: 1.4em;
+$presentation-heading-color: $heading-color;
+$presentation-heading-font-weight: 600;
+
+/*-- scss:rules --*/
+
+.reveal {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.reveal .slides section {
+  text-align: left;
+  padding: 2em 0;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+  letter-spacing: -0.02em;
+  margin-bottom: 0.6em;
+}
+
+// Subtle accent bar under headings
+.reveal h2::after {
+  content: "";
+  display: block;
+  width: 3em;
+  height: 3px;
+  background: $accent;
+  margin-top: 0.4em;
+}
+
+// Code blocks
+.reveal pre code {
+  background: rgba(0, 0, 0, 0.04);
+  border-left: 3px solid $accent;
+  padding: 1em;
+  font-size: 0.7em;
+  line-height: 1.5;
+}
+
+// Inline code
+.reveal code {
+  color: $accent;
+  background: rgba(139, 111, 71, 0.08);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+// Lists breathe a bit
+.reveal ul li, .reveal ol li {
+  margin-bottom: 0.4em;
+}
+
+// Make emphasis feel intentional
+.reveal em {
+  color: $accent;
+  font-style: normal;
+  font-weight: 500;
+}
+
+// Title slide
+.reveal .title-slide h1 {
+  font-size: 2.2em;
+  line-height: 1.1;
+}
+
+.reveal .title-slide .subtitle {
+  color: $accent;
+  font-size: 1.1em;
+  margin-top: 1em;
+}
+
+.reveal .nav-cols {
+  display: flex !important;
+  justify-content: space-between;
+  gap: 4em;
+  color: #f5f1e8;
+  margin-top: 6%;
+}
+
+.reveal .nav-cols > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.reveal .nav-cols .prev {
+  text-align: left;
+}
+
+.reveal .nav-cols .next {
+  text-align: right;
+}
+
+.reveal .nav-cols > div p {
+  margin: 0.3em 0;
+}
+
+.reveal .slides section.meta-slide h2:empty {
+  display: none;
+}
+
+.reveal .slides section.meta-slide .nav-cols {
+  margin-top: 3em;
+}
+
+// Pipeline schematic (video 4 spine) — horizontal layout
+.reveal .pipeline {
+  margin-top: 0.6em;
+  font-size: 0.85em;
+}
+
+// kill the paragraph wrappers Pandoc inserts around span-cells
+.reveal .pipeline p {
+  margin: 0;
+}
+
+// init banner across the top
+.reveal .pipeline .init {
+  margin-bottom: 1em;
+}
+.reveal .pipeline .init .step {
+  display: inline-block;
+  background: $heading-color;
+  color: $body-bg;
+  font-weight: 600;
+  padding: 0.4em 0.9em;
+  border-radius: 6px;
+  font-family: $font-family-monospace;
+}
+.reveal .pipeline .init .note {
+  display: block;
+  margin-top: 0.4em;
+  color: $accent;
+  font-style: italic;
+}
+
+// the three object columns, side by side
+.reveal .pipeline .pcols {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.6em;
+}
+
+.reveal .pipeline .pcard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+// arrows between the columns
+.reveal .pipeline .parrow {
+  display: flex;
+  align-items: center;
+  color: $accent;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+// each cell inside a card is a <p> wrapping one span — style the span
+.reveal .pipeline .pcard .obj,
+.reveal .pipeline .pcard .reg,
+.reveal .pipeline .pcard .norm {
+  display: block;
+  padding: 0.5em 0.7em;
+  border-radius: 6px;
+}
+
+// object label = card header
+.reveal .pipeline .obj {
+  background: rgba(26, 58, 42, 0.08);
+  font-weight: 600;
+  color: $heading-color;
+  text-align: center;
+}
+
+// register / normalise rows within a card
+.reveal .pipeline .reg,
+.reveal .pipeline .norm {
+  background: rgba(139, 111, 71, 0.10);
+  border-left: 3px solid $accent;
+}
+.reveal .pipeline .norm {
+  border-left-color: $link-color;
+}
+
+// monospace + colour for function names, override inline-code chrome
+.reveal .pipeline code {
+  background: none;
+  padding: 0;
+  color: inherit;
+  font-family: $font-family-monospace;
+}

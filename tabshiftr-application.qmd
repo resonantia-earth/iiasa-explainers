@@ -1,0 +1,81 @@
+---
+title: "Building the Mongolia schema"
+subtitle: "tabshiftr in practice"
+author: "Dr. Steffen Ehrmann · resonantia research"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    transition: fade
+    transition-speed: fast
+    background-transition: none
+    slide-number: false
+    progress: false
+    controls: false
+    history: false
+    center: false
+    width: 1920
+    height: 1080
+    margin: 0.08
+---
+
+## Recap
+
+::: {.incremental}
+- The schema is a **description**, not a script
+- Every value is an **identifier** or an **observation**
+- An ID can live in a **column**, a **header**, or as a **constant**
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*Today: a real schema, line by line.*
+:::
+
+---
+
+## In summary
+
+::: {.incremental}
+- Filter rows based on regular expressions (`^Total$`)
+- Match indented cells
+- Years as column headers in row 2
+- Decimal commas
+- Empty cells *and* `"NA"` both mean missing
+- Values in thousands
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*Eight problems. Each becomes one line in the schema.*
+:::
+
+---
+
+## {.meta-slide background-color="#1a3a2a"}
+
+::: {.nav-cols}
+::: {.prev}
+**← Previously**
+
+tabshiftr — the logic
+
+*video 1*
+:::
+
+::: {.next}
+**Next →**
+
+arealDB — the logic
+
+*video 3*
+:::
+:::
+
+<br>
+<br>
+
+::: {style="text-align: center; color: #f5f1e8; margin-top: 8%;"}
+**resonantia.earth/learn**
+
+`github.com/luckinet/arealDB`
+
+resonantia research · CC BY-SA 4.0
+:::

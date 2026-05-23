@@ -1,0 +1,189 @@
+---
+title: "tabshiftr"
+subtitle: "Describing messy tables instead of fixing them"
+author: "Dr. Steffen Ehrmann · resonantia research"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    transition: fade
+    transition-speed: fast
+    background-transition: none
+    slide-number: false
+    progress: false
+    controls: false
+    history: false
+    center: false
+    width: 1920
+    height: 1080
+    margin: 0.08
+---
+
+## The usual approach
+
+::: {.fragment}
+Write code that **transforms** the table:
+:::
+
+::: {.fragment}
+```r
+data |>
+  pivot_longer(...) |>
+  filter(...) |>
+  mutate(...) |>
+  rename(...)
+```
+:::
+
+<br>
+
+::: {.fragment}
+Works. But brittle, and every messy table needs its own script.
+:::
+
+---
+
+## A different idea
+
+::: {.incremental}
+- Don't write code that *does things* to the table
+- Write a **description** of where things are
+- One function reads the description and produces the long format
+:::
+
+::: {.fragment}
+*The schema describes. It doesn't execute.*
+:::
+
+---
+
+## Data Basics
+
+::: {.fragment .columns}
+*Variable = name + values.*
+
+`animals = c("sheep", "goat", "cattle")`
+
+:::
+
+<br>
+
+::: {.fragment .columns}
+
+Every value in the table plays one of two roles.
+
+<br>
+
+::: {.column width="50%"}
+### Identifying (ID) variables
+
+*What* this observation is about
+
+`what`, `where`, `when`, `how`
+:::
+
+::: {.column width="50%"}
+### Observation variable
+
+The measured *value*
+
+`how many`, `what type`, etc
+:::
+
+:::
+
+---
+
+## Where can an ID live?
+
+::: {.fragment}
+
+::: {style="width: fit-content; margin: 0 auto;"}
+| animal |  2023 |  2024 |
+|--------|------:|------:|
+| sheep  | 32400 | 33100 |
+| goat   | 28100 | 27800 |
+| cattle |  4900 |  5100 |
+
+country: **Mongolia** 
+
+<br>
+:::
+
+:::
+
+
+::: {.incremental}
+- In a **column** — `setIDVar(name = "animal", columns = 1)`
+- In a **header** — `setIDVar(name = "year", columns = c(2,3), rows = 1)`
+- As a **constant** (implicit) — `setIDVar(name = "ADM0", value = "Mongolia")`
+:::
+
+::: {.fragment}
+*Same concept, three flavors.*
+:::
+
+---
+
+## Headers are data
+
+::: {.columns}
+
+::: {.column width="47%"}
+*human view*
+
+::: {style="width: fit-content; margin: 0 auto;"}
+| animal |  2023 |  2024 |
+|--------|------:|------:|
+| sheep  | 32400 | 33100 |
+| goat   | 28100 | 27800 |
+| cattle |  4900 |  5100 |
+:::
+
+:::
+
+::: {.fragment .column width="6%"}
+→
+:::
+
+::: {.fragment .column width="47%"}
+*tabshiftr view*
+
+::: {style="width: fit-content; margin: 0 auto;"}
+| V1     |    V2 |    V3 |
+|--------|------:|------:|
+| animal |  2023 |  2024 |
+| sheep  | 32400 | 33100 |
+| goat   | 28100 | 27800 |
+| cattle |  4900 |  5100 |
+:::
+:::
+
+:::
+
+---
+
+## {.meta-slide background-color="#1a3a2a"}
+
+::: {.nav-cols}
+::: {.prev}
+:::
+
+::: {.next}
+**Next →**
+
+tabshiftr in practise
+
+*video 2*
+:::
+:::
+
+<br>
+<br>
+
+::: {style="text-align: center; color: #f5f1e8; margin-top: 8%;"}
+**resonantia.earth/learn**
+
+`github.com/luckinet/arealDB`
+
+resonantia research · CC BY-SA 4.0
+:::

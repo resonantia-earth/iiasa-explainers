@@ -1,0 +1,174 @@
+---
+title: "arealDB"
+subtitle: "The logic of an areal database"
+author: "Dr. Steffen Ehrmann · resonantia research"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    transition: fade
+    transition-speed: fast
+    background-transition: none
+    slide-number: false
+    progress: false
+    controls: false
+    history: false
+    center: false
+    width: 1920
+    height: 1080
+    margin: 0.08
+---
+
+## The problem
+
+::: {.incremental}
+- Different sources name things differently
+- Boundaries get redrawn, renamed, split, merged
+- Sources cover different years and levels
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*Doing this manually for every project is the work nobody wants to do twice.*
+:::
+
+---
+
+## Four kinds of things
+
+::: {.incremental}
+- **Dataseries** — a source (agency, project) producing files
+- **Vocabulary** — a controlled list of terms with hierarchy
+- **Geometry** — a spatial file from a dataseries
+- **Table** — tabular data from a dataseries
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*Everything in arealDB is one of these four.*
+:::
+
+---
+
+## Three stages
+
+:::: {.pipeline}
+
+::: {.fragment style="margin-top: 1.5em;"}
+::: {.pcols}
+
+::: {.pcard}
+[stage 1]{.obj}
+:::
+
+::: {.parrow}
+→
+:::
+
+::: {.pcard}
+[stage 2]{.obj}
+:::
+
+::: {.parrow}
+→
+:::
+
+::: {.pcard}
+[stage 3]{.obj}
+:::
+
+:::
+
+:::
+
+<br>
+
+::: {.fragment style="margin-top: 1.5em;"}
+
+::: {.pcols}
+
+::: {.pcard}
+[Register]{.obj}
+
+[Declare what something is]{.reg}
+
+[Source, scope, schema]{.reg} 
+:::
+
+::: {.pcard}
+[Normalise]{.obj}
+
+[Read the staged files]{.reg}
+
+[Match labels against vocabularies]{.reg}
+:::
+
+:::
+
+:::
+
+::::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*Keeping these separate makes the system auditable and reversible.*
+:::
+
+---
+
+## Order matters
+
+::: {.incremental}
+1. **Vocabularies** first — authoritative terms must exist before anything resolves names
+2. **Geometries** next — top-class first (ADM0 → ADM1 → ADM2)
+3. **Tables** last — they match thematic data against what the geometry step wrote
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*The order isn't arbitrary — each step depends on the previous one.*
+:::
+
+---
+
+## It's all on disk
+
+::: {.incremental}
+- A root directory with `inventory.rds` as the master index
+- `stage1/` — the raw input files
+- `stage2/` — the staged input files
+- `stage3/` — the harmonised outputs
+- No server, no remote service, no proprietary format
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*Version-controllable. Tarball-shareable.*
+:::
+
+---
+
+## {.meta-slide background-color="#1a3a2a"}
+
+::: {.nav-cols}
+::: {.prev}
+**← Previously**
+
+tabshiftr in practise
+
+*video 2*
+:::
+
+::: {.next}
+**Next →**
+
+building the database
+
+*video 4*
+:::
+:::
+
+<br>
+<br>
+
+::: {style="text-align: center; color: #f5f1e8; margin-top: 8%;"}
+**resonantia.earth/learn**
+
+`github.com/luckinet/arealDB`
+
+resonantia research · CC BY-SA 4.0
+:::

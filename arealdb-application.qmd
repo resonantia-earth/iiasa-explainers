@@ -1,0 +1,127 @@
+---
+title: "Building the Mongolia database"
+subtitle: "arealDB in practice"
+author: "Dr. Steffen Ehrmann · resonantia research"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    transition: fade
+    transition-speed: fast
+    background-transition: none
+    slide-number: false
+    progress: false
+    controls: false
+    history: false
+    center: false
+    width: 1920
+    height: 1080
+    margin: 0.08
+---
+
+## Recap
+
+::: {.incremental}
+- **Four objects:** dataseries, vocabulary, geometry, table
+- **Three stages:** register → normalise
+- **One order:** vocabularies → geometries → tables
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*Today: one country, one table, end to end.*
+:::
+
+---
+
+## The whole game
+
+:::: {.pipeline}
+
+::: {.init}
+[`adb_init`]{.step}
+
+[metadata — version, authors]{.note}
+
+[admin levels — ADM0, ADM1]{.note}
+:::
+
+<br>
+
+
+::: {.pcard}
+[Dataseries]{.obj}
+
+[`regDataseries`]{.norm}
+:::
+
+<br>
+
+::: {.pcols}
+
+::: {.pcard}
+[Vocabulary]{.obj}
+
+[`regVocabulary`]{.reg}
+
+[`normVocabulary`]{.norm}
+:::
+
+::: {.parrow}
+→
+:::
+
+::: {.pcard}
+[Geometry]{.obj}
+
+[`regGeometry`]{.reg}
+
+[`normGeometry`]{.norm}
+:::
+
+::: {.parrow}
+→
+:::
+
+::: {.pcard}
+[Table]{.obj}
+
+[`regTable`]{.reg}
+
+[`normTable`]{.norm}
+:::
+
+:::
+
+::::
+
+---
+
+## {.meta-slide background-color="#1a3a2a"}
+
+::: {.nav-cols}
+::: {.prev}
+**← Previously**
+
+arealDB — the logic
+
+*video 3*
+:::
+
+::: {.next}
+**Next →**
+
+match builder
+
+*video 5*
+:::
+:::
+
+<br>
+<br>
+
+::: {style="text-align: center; color: #f5f1e8; margin-top: 8%;"}
+**resonantia.earth/learn**
+
+`github.com/luckinet/arealDB`
+
+resonantia research · CC BY-SA 4.0
+:::

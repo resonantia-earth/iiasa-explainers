@@ -1,0 +1,117 @@
+---
+title: "The match builder"
+subtitle: "How to resolve incoming concepts"
+author: "Dr. Steffen Ehrmann · resonantia research"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    transition: fade
+    transition-speed: fast
+    background-transition: none
+    slide-number: false
+    progress: false
+    controls: false
+    history: false
+    center: false
+    width: 1920
+    height: 1080
+    margin: 0.08
+---
+
+## Sources never agree on names
+
+::: {.incremental}
+- The NSO writes `Bayan-Ölgii`; the gazetteer knows `Bayan-Olgiy`
+- One source says `Goats`, the ontology calls the concept `goat`
+- Spelling, casing, diacritics, abbreviations — all drift
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*Harmonisation means: every source label points to exactly one canonical term.*
+:::
+
+---
+
+## What gets matched
+
+::: {.incremental}
+- **Territories** — place-name columns (`ADM0`, `ADM1`, …) against the **gazetteer**
+- **Concepts** — thematic columns against an **ontology** vocabulary, here `animal`
+- Both happen during normalisation — `normGeometry` for places, `normTable` for tables
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*Same machinery, two kinds of sources*
+:::
+
+---
+
+## The matching table
+
+::: {.incremental}
+- One CSV per dataseries × vocabulary — the **translation table**
+- It records: *this source label* → *this canonical term*
+- Auto-matched rows fill in by exact / fuzzy match
+- Unresolved rows are left open — that's what the builder is for
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*A plain CSV. Versionable, hand-editable, auditable.*
+:::
+
+---
+
+## The match builder
+
+::: {.incremental}
+- A Shiny app that opens **only when labels can't auto-resolve**
+- It shows each unmatched source label beside ranked candidate terms
+- You confirm a match, pick a different one, or mark it new
+- Your choices are written back into the translation table
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*Decide once. The mapping is reused on every later run.*
+:::
+
+---
+
+## Why it matters
+
+::: {.incremental}
+- No silent guesses — an ambiguous name is a question, not an assumption
+- The mapping outlives the session — next year's data re-runs the same script
+- Get it wrong? Edit the CSV, or delete the row and re-normalise
+:::
+
+::: {.fragment style="margin-top: 1.5em;"}
+*Now let's watch it run — Mongolia's territories and the animal concepts.*
+:::
+
+---
+
+## {.meta-slide background-color="#1a3a2a"}
+
+::: {.nav-cols}
+::: {.prev}
+**← Part of**
+
+building the database
+
+*video 4*
+:::
+
+::: {.next}
+:::
+:::
+
+<br>
+<br>
+
+::: {style="text-align: center; color: #f5f1e8; margin-top: 8%;"}
+**resonantia.earth/learn**
+
+`github.com/luckinet/arealDB`
+
+resonantia research · CC BY-SA 4.0
+:::
